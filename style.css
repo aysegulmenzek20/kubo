@@ -1,0 +1,122 @@
+/* Genel Ayarlar ve Yazı Tipi */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #fce4ec; /* Açık Pembe Arka Plan */
+    font-family: 'Pacifico', cursive; /* Sevimli El Yazısı Fontu */
+    color: #4a148c; /* Mor Renk Metin */
+    text-align: center;
+}
+
+.love-card {
+    background-color: #fff; /* Beyaz Kart Arka Planı */
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    border: 3px solid #ff80ab; /* Pembe Kenarlık */
+}
+
+/* Başlık ve Mesaj Stilleri */
+h1 {
+    color: #e91e63; /* Canlı Pembe Başlık */
+    margin-top: 5px;
+    font-size: 2.5em;
+}
+
+.message {
+    font-size: 1.2em;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.special-note {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ff80ab; /* Daha koyu pembe vurgu */
+    margin-bottom: 30px;
+}
+
+.sender-name {
+    margin-top: 30px;
+    font-size: 1.1em;
+    opacity: 0.7;
+}
+
+/* --- Saf CSS Kalp Animasyonu --- */
+/* Kalp şeklinin yapısı */
+.heart-pulse {
+    position: absolute;
+    top: -25px; /* Kartın biraz dışına taşıyalım */
+    left: calc(50% - 25px); /* Ortala */
+    width: 50px;
+    height: 50px;
+    background-color: #e91e63;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(233, 30, 99, 0.5);
+    transition: all 0.3s ease;
+}
+
+/* Kalbin üst yuvarlak kısımları */
+.heart-pulse::before,
+.heart-pulse::after {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #e91e63;
+    border-radius: 50%;
+}
+
+.heart-pulse::before {
+    top: -25px;
+    left: 0;
+}
+
+.heart-pulse::after {
+    top: 0;
+    left: 25px;
+}
+
+/* Nabız atma animasyonu */
+@keyframes pulse {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.1); } /* Hafifçe büyür */
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+.heart-pulse {
+    animation: pulse 1.5s infinite; /* Sonsuz tekrar et */
+}
+
+/* Kalbe Hover Efekti (Tıklanabilir olduğunu belli eder) */
+.heart-pulse:hover {
+    background-color: #ff80ab; 
+    box-shadow: 0 0 20px rgba(255, 128, 171, 1);
+}
+
+.click-me-info {
+    font-size: 0.8em;
+    color: #ff80ab;
+    opacity: 0.8;
+    margin-top: 15px;
+}
+
+/* *** Ekstra Etkileşim (JavaScript olmadan sadece CSS ile) *** */
+/* Kalbe tıklandığında (active) rengini değiştirebiliriz */
+.heart-pulse:active {
+    background-color: #ffc1e3;
+    animation: none; /* Tıklayınca animasyonu durdurur */
+}
+/* script.js ile oluşturulan nah emojisi için stil */
+.nah-emoji {
+    pointer-events: none; /* Emojinin diğer elemanlarla etkileşimini engelle */
+    position: absolute;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; /* Emoji fontları */
+}
